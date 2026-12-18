@@ -340,6 +340,79 @@
     });
   }
 
+
+  /* ---------- Contrato em modal (site-v2) ----------
+     O resumo do contrato fica num modal. "Li e aceito" só libera depois de rolar até o fim.
+     Ao aceitar, a caixa c1 é marcada aqui, pelo clique da pessoa; no HTML nenhuma caixa vem marcada. */
+  var contratoAceito = false;
+  function contrato() {
+    var modal = doc.getElementById('modal-contrato');
+    var corpo = doc.getElementById('modal-corpo');
+    var aceito = doc.getElementById('aceito-contrato');
+    var dica = doc.getElementById('modal-dica');
+    var c1 = doc.querySelector('input[data-aceite="c1"]');
+    if (!modal || !corpo || !aceito || !c1) return;
+    var nativo = typeof modal.showModal === 'function';
+    var lido = false;
+
+    function liberar() {
+      if (lido) return;
+      lido = true;
+      aceito.setAttribute('aria-disabled', 'false');
+      aceito.classList.remove('botao--bloqueado');
+      dica.textContent = 'Pronto. Pode aceitar e seguir para o pagamento.';
+    }
+    function conferirRolagem() {
+      if (corpo.scrollTop + corpo.clientHeight >= corpo.scrollHeight - 24) liberar();
+    }
+    corpo.addEventListener('scroll', conferirRolagem, { passive: true });
+
+    function abrir() {
+      if (nativo) { if (!modal.open) modal.showModal(); } else { modal.setAttribute('open', ''); }
+      doc.documentElement.classList.add('modal-aberto');
+      corpo.scrollTop = 0;
+      window.requestAnimationFrame(conferirRolagem);
+      evento('AbriuContrato', { variante: varianteAtual });
+    }
+    function fechar() {
+      if (nativo) { if (modal.open) modal.close(); } else { modal.removeAttribute('open'); }
+      doc.documentElement.classList.remove('modal-aberto');
+    }
+    modal.addEventListener('close', function () { doc.documentElement.classList.remove('modal-aberto'); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) fechar(); });
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-fechar-contrato]'), function (b) { b.addEventListener('click', fechar); });
+
+    aceito.addEventListener('click', function () {
+      if (!lido) { dica.textContent = 'Role o resumo até o fim para liberar o botão.'; dica.classList.add('modal__dica--alerta'); return; }
+      contratoAceito = true;
+      guardar.gravar('cp_contrato', '1');
+      c1.checked = true;
+      c1.dispatchEvent(new Event('change', { bubbles: true }));
+      fechar();
+      evento('AceitouContrato', { variante: varianteAtual });
+      irPara('aceites');
+      var proxima = doc.querySelector('input[data-aceite]:not(:checked)');
+      if (proxima) window.setTimeout(function () { proxima.focus({ preventScroll: true }); }, 400);
+    });
+
+    /* Marcar a c1 sem ter lido abre o modal primeiro. */
+    c1.addEventListener('click', function (e) {
+      if (contratoAceito || !c1.checked) return;
+      e.preventDefault();
+      abrir();
+    });
+
+    /* Os botões "Quero meu clone" abrem o contrato antes da compra; depois do aceite, vão direto à compra. */
+    doc.addEventListener('click', function (e) {
+      var gatilho = e.target.closest('[data-abrir-contrato]');
+      if (!gatilho) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (contratoAceito) { irPara('aceites'); return; }
+      abrir();
+    }, true);
+  }
+
   /* ---------- WhatsApp ---------- */
   function whatsapp() {
     var num = String(CONFIG.whatsapp || '').replace(/\D/g, '');
@@ -411,6 +484,7 @@
     whatsapp();
     linksInternos();
     compra();
+    contrato();
 
     var temVideo = montarVideo();
     var temPitch = Number(CONFIG.pitchSegundos) > 0;

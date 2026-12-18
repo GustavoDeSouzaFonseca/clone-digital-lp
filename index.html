@@ -32,17 +32,22 @@
   <section class="abertura" aria-labelledby="titulo">
     <div class="faixa abertura__grade">
       <p class="eyebrow" data-v="eyebrow">Para quem já tentou fazer o clone de IA</p>
-      <h1 id="titulo" data-v="h1">Seu clone de IA pronto e testado na sua própria conta, no mesmo dia ou em até 24 horas.</h1>
-      <p class="condicao">No mesmo dia ou em até 24 horas do início do desenvolvimento, que começa quando você envia todas as imagens e vídeos pedidos no guia, com 3 condições: gravação começada até as 11h de um dia útil, plano da HeyGen ativo e material aprovado na conferência. Se a plataforma atrasar, a gente avisa assim que souber. <a href="#o-dia">Ver as condições</a></p>
+      <h1 id="titulo" data-v="h1">Seu clone de IA <em>pronto e testado</em> na sua própria conta, no mesmo dia ou em até 24 horas.</h1>
+      <ul class="chips abertura__chips">
+        <li>✓ Conferido antes de subir</li>
+        <li>✓ 3 vídeos de teste</li>
+        <li>✓ Na sua conta</li>
+      </ul>
+      <p class="condicao">No mesmo dia ou em até 24 horas do início do desenvolvimento, com 3 condições. <a href="#o-dia">Ver as condições</a></p>
       <div class="abertura__video">
         <p class="rotulo-ia">Vídeo feito com o clone de IA do Gustavo</p>
         <div class="player" id="player"></div>
         <button type="button" class="link-ler" id="mostrar-tudo">Prefere ler? Mostrar a página inteira</button>
       </div>
-      <p class="sub" data-v="sub">Você grava uma vez, com roteiro. A gente confere a gravação antes de ela ir para a plataforma, avalia o clone em 3 vídeos de teste e entrega com o seu primeiro vídeo pronto, de brinde.</p>
+      <p class="sub" data-v="sub">Você grava uma vez, com roteiro. A gente confere, testa e entrega com o seu primeiro vídeo pronto, de brinde.</p>
       <div class="abertura__cta" data-depois-do-pitch hidden>
-        <a class="botao" href="#comprar">Quero meu clone pronto</a>
-        <p class="nota-cta">Até 1 gravações por dia útil · 7 dias da compra para desistir, com 100% do que você pagou aqui de volta (a mensalidade da HeyGen fica fora)</p>
+        <a class="botao" href="#comprar" data-abrir-contrato>Quero meu clone pronto</a>
+        <p class="nota-cta">Compra segura pela Kiwify · 7 dias para desistir, com 100% de volta</p>
       </div>
     </div>
   </section>
@@ -50,48 +55,63 @@
   <div data-depois-do-pitch hidden>
 
     <section class="secao secao--alt" id="pra-quem" aria-labelledby="t-pra-quem">
-      <div class="faixa estreita">
-        <blockquote class="citacao">
-          <p>Você já tentou. Gastou crédito, o vídeo ficou artificial, ou a voz saiu com um sotaque que não é o seu.</p>
-          <p>Muitas vezes, o problema não foi você. Quem faz sozinho sobe a gravação sem ninguém conferir e usa o clone sem ninguém testar.</p>
-        </blockquote>
+      <div class="faixa">
+        <p class="selo-topo">Já tentou?</p>
+        <h2 id="t-pra-quem" class="centro">Gastou crédito e o clone <em>não ficou parecido</em>?</h2>
+        <div class="dores">
+          <figure class="foto"><img src="img/IMG06.jpg" alt="Pessoa cansada diante do notebook, à noite" loading="lazy" width="720" height="1274"><figcaption>✗ Vídeo artificial</figcaption></figure>
+          <figure class="foto"><img src="img/IMG07.jpg" alt="Pessoa frustrada olhando uma barra de progresso" loading="lazy" width="720" height="1274"><figcaption>✗ Crédito gasto</figcaption></figure>
+          <figure class="foto"><img src="img/IMG30A.jpg" alt="Pessoa com a mão no rosto diante do computador" loading="lazy" width="720" height="1274"><figcaption>✗ Sotaque que não é o seu</figcaption></figure>
+        </div>
+        <p class="frase-grande centro">Muitas vezes, o problema não foi você. Foi subir a gravação sem ninguém conferir.</p>
 
-        <h2 id="t-pra-quem">Pra quem é</h2>
-        <ul class="lista">
-          <li>Quem vende pelo conteúdo (aula, consultoria, produto próprio) e quer vídeos com o próprio rosto e a própria voz.</li>
-          <li>Quem já tentou fazer o clone sozinho e travou.</li>
-          <li>Quem topa gravar uma vez, com roteiro, e pagar a plataforma direto a ela.</li>
-        </ul>
+        <div class="versus">
+          <div class="versus__lado versus__lado--nao">
+            <h3>Fazendo sozinho</h3>
+            <ul>
+              <li>Sobe sem conferir</li>
+              <li>Erro aparece com o crédito já gasto</li>
+              <li>A voz erra o seu nome e a sua marca</li>
+              <li>Descobre sozinho o gasto de crédito</li>
+            </ul>
+          </div>
+          <div class="versus__lado versus__lado--sim">
+            <h3>Com o Clone Digital</h3>
+            <ul>
+              <li>Script + olho do Gustavo antes de subir</li>
+              <li>3 vídeos de teste, critério escrito</li>
+              <li>Dicionário com até 30 termos</li>
+              <li>10 roteiros-modelo e guia de créditos</li>
+            </ul>
+          </div>
+        </div>
 
-        <h2 class="mt">O que muda quando vem pronto</h2>
-        <table class="contraste">
-          <thead><tr><th scope="col">Fazendo sozinho</th><th scope="col">Com o Clone Digital</th></tr></thead>
-          <tbody>
-            <tr><td data-rotulo="Fazendo sozinho">A gravação sobe sem ninguém conferir.</td><td data-rotulo="Com o Clone Digital">Cada arquivo passa por um script e pelo olho do Gustavo antes de subir. Se algo estiver errado, você regrava a parte ou a gente converte.</td></tr>
-            <tr><td data-rotulo="Fazendo sozinho">O erro aparece no vídeo gerado, com o crédito já gasto.</td><td data-rotulo="Com o Clone Digital">O clone só é entregue depois de 3 vídeos de teste, com critério escrito, em até 2 rodadas de teste.</td></tr>
-            <tr><td data-rotulo="Fazendo sozinho">A voz lê o seu nome e a sua marca do jeito dela.</td><td data-rotulo="Com o Clone Digital">Dicionário de pronúncia com o seu nome, a sua marca e até 30 termos.</td></tr>
-            <tr><td data-rotulo="Fazendo sozinho">Você descobre sozinho quanto crédito cada vídeo gasta.</td><td data-rotulo="Com o Clone Digital">Kit com 10 roteiros-modelo, guia de créditos e guia do rótulo de IA.</td></tr>
-          </tbody>
-        </table>
-        <p>Sem mensalidade com a gente: o clone fica na sua conta, e a mensalidade da plataforma você paga direto a ela.</p>
-        <p class="centro mt"><a class="botao" href="#comprar">Quero meu clone pronto</a></p>
+        <div class="perfis">
+          <div class="perfil"><span class="perfil__ico" aria-hidden="true">●</span><p>Vende pelo conteúdo: aula, consultoria, produto próprio</p></div>
+          <div class="perfil"><span class="perfil__ico" aria-hidden="true">●</span><p>Já tentou fazer o clone sozinho e travou</p></div>
+          <div class="perfil"><span class="perfil__ico" aria-hidden="true">●</span><p>Topa gravar uma vez e pagar a plataforma direto a ela</p></div>
+        </div>
+        <p class="centro mt"><a class="botao" href="#comprar" data-abrir-contrato>Quero meu clone pronto</a></p>
       </div>
     </section>
 
     <section class="secao" id="por-que" aria-labelledby="t-por-que">
-      <div class="faixa estreita">
-        <p class="secao__eyebrow">Conferido antes</p>
-        <h2 id="t-por-que">O crédito acabou antes do primeiro vídeo que prestou?</h2>
-        <p class="lead">Um erro na gravação pode passar pela checagem da plataforma e só aparecer depois, no vídeo gerado. E aí o crédito já foi: no plano Pro da HeyGen, cada minuto de vídeo no Avatar 6 Pro gasta 40 dos 1.000 créditos do mês.</p>
-        <p>Por isso a conferência vem antes: a gravação só sobe depois de passar.</p>
-        <p class="fonte">Créditos e planos: página de preços e central de ajuda da HeyGen, lidas em 14/12/2026.</p>
+      <div class="faixa estreita centro">
+        <p class="selo-topo">Conferido antes</p>
+        <h2 id="t-por-que">Errar a gravação custa crédito.</h2>
+        <div class="numero">
+          <strong>40</strong>
+          <span>créditos por minuto de vídeo<br>de 1.000 no mês, no plano Pro</span>
+        </div>
+        <p class="lead">Um erro na gravação pode passar pela checagem da plataforma e só aparecer no vídeo gerado. Por isso a conferência vem antes.</p>
+        <p class="fonte-escura">Créditos e planos: página de preços e central de ajuda da HeyGen, lidas em 14/12/2026. Avatar 6 Pro, plano Pro.</p>
       </div>
     </section>
 
     <section class="secao secao--alt" id="o-que-vem" aria-labelledby="t-produto">
       <div class="faixa">
-        <p class="secao__eyebrow">Na sua conta</p>
-        <h2 id="t-produto">O seu clone, pronto, testado e na sua conta.</h2>
+        <p class="selo-topo">Na sua conta</p>
+        <h2 id="t-produto" class="centro">Pronto, testado e <em>na sua conta</em>.</h2>
         <ol class="estados">
           <li><strong>Gravação</strong><span>uma vez, com roteiro</span></li>
           <li><strong>Conferência</strong><span>segue, regravar ou convertemos</span></li>
@@ -99,62 +119,98 @@
           <li><strong>3 testes aprovados</strong><span>critério escrito, até 2 rodadas</span></li>
         </ol>
 
-        <h3>O que vem junto</h3>
-        <div class="componentes">
-          <article class="componente"><h3>Gravação Guiada</h3><p>Roteiro de gravação, take de teste de 1 minuto conferido antes da sessão e dúvidas por mensagem.</p></article>
-          <article class="componente"><h3>Conferência Técnica</h3><p>Cada arquivo passa pelo script e pelo olho do Gustavo antes de subir, em até 1 hora depois do envio, em [HORARIO_DE_ATENDIMENTO].</p></article>
-          <article class="componente"><h3>Montagem na Sua Conta</h3><p>Passo a passo com telas para você subir o material e gravar a autorização da plataforma. Se quiser, numa chamada de vídeo, com a sua tela.</p></article>
-          <article class="componente"><h3>Voz e Pronúncia</h3><p>Voz conferida e dicionário com o seu nome, a sua marca e até 30 termos.</p></article>
-          <article class="componente"><h3>Calibração com 3 Testes</h3><p>3 roteiros de teste, critério escrito, até 2 rodadas de teste.</p></article>
-          <article class="componente"><h3>Kit de Uso</h3><p>10 roteiros-modelo do seu nicho, guia de edição, guia de créditos e guia do rótulo de IA.</p></article>
-          <article class="componente"><h3>Treino Rápido</h3><p>Vídeo curto feito com o clone do Gustavo e guia de uma página.</p></article>
-          <article class="componente"><h3>Suporte</h3><p>30 dias depois da entrega, por WhatsApp ou e-mail, em [HORARIO_DE_ATENDIMENTO], com resposta em até 1 dia útil.</p></article>
-          <article class="componente componente--brinde"><span class="selo">Brinde</span><h3>Seu Primeiro Vídeo Pronto</h3><p>Um vídeo de até 60 segundos, pronto para postar. A gente escreve o roteiro com você, você gera com o clone em um clique (gasta crédito do seu plano: cerca de 40 no Pro ou 20 no Creator) e a gente edita com corte e legenda, no dia da entrega.</p></article>
+        <div class="mostra">
+          <div class="cartao-ui">
+            <p class="cartao-ui__titulo">Conferência Técnica</p>
+            <ul class="checklist"><li>Luz</li><li>Som</li><li>Formato</li><li>Enquadramento</li></ul>
+            <p class="cartao-ui__nota">script + olho do Gustavo, antes de subir</p>
+          </div>
+          <div class="cartao-ui">
+            <p class="cartao-ui__titulo">Calibração com 3 Testes</p>
+            <ul class="testes"><li><span>Teste 1</span><b>✓</b></li><li><span>Teste 2</span><b>✓</b></li><li><span>Teste 3</span><b>✓</b></li></ul>
+            <p class="cartao-ui__nota">critério escrito · até 2 rodadas</p>
+          </div>
+          <figure class="foto foto--cartao"><img src="img/IMG23B.jpg" alt="Pessoa assistindo no celular a um vídeo com o próprio rosto" loading="lazy" width="720" height="1274"><figcaption><span class="selo">Brinde</span> Seu Primeiro Vídeo Pronto</figcaption></figure>
         </div>
-        <p class="centro mt"><a class="botao" href="#comprar">Quero meu clone pronto</a></p>
+
+        <h3 class="centro mt">O que vem junto <span class="dica">(toque para ver)</span></h3>
+        <div class="componentes">
+          <details class="componente"><summary>Gravação Guiada</summary><p>Roteiro de gravação, take de teste de 1 minuto conferido antes da sessão e dúvidas por mensagem.</p></details>
+          <details class="componente"><summary>Conferência Técnica</summary><p>Cada arquivo passa pelo script e pelo olho do Gustavo antes de subir, em até 1 hora depois do envio, em [HORARIO_DE_ATENDIMENTO]. Se algo estiver errado, você regrava a parte ou a gente converte.</p></details>
+          <details class="componente"><summary>Montagem na Sua Conta</summary><p>Passo a passo com telas para você subir o material e gravar a autorização da plataforma. Se quiser, numa chamada de vídeo, com a sua tela.</p></details>
+          <details class="componente"><summary>Voz e Pronúncia</summary><p>Voz conferida e dicionário com o seu nome, a sua marca e até 30 termos.</p></details>
+          <details class="componente"><summary>Calibração com 3 Testes</summary><p>3 roteiros de teste, critério escrito, até 2 rodadas de teste.</p></details>
+          <details class="componente"><summary>Kit de Uso</summary><p>10 roteiros-modelo do seu nicho, guia de edição, guia de créditos e guia do rótulo de IA.</p></details>
+          <details class="componente"><summary>Treino Rápido</summary><p>Vídeo curto feito com o clone do Gustavo e guia de uma página.</p></details>
+          <details class="componente"><summary>Suporte de 30 dias</summary><p>30 dias depois da entrega, por WhatsApp ou e-mail, em [HORARIO_DE_ATENDIMENTO], com resposta em até 1 dia útil.</p></details>
+          <details class="componente componente--brinde"><summary>Brinde: Seu Primeiro Vídeo Pronto</summary><p>Um vídeo de até 60 segundos, pronto para postar. A gente escreve o roteiro com você, você gera com o clone em um clique (gasta crédito do seu plano: cerca de 40 no Pro ou 20 no Creator) e a gente edita com corte e legenda, no dia da entrega.</p></details>
+        </div>
+        <p class="centro nota-suave">Sem mensalidade com a gente: o clone fica na sua conta, e a mensalidade da plataforma você paga direto a ela.</p>
+        <p class="centro mt"><a class="botao" href="#comprar" data-abrir-contrato>Quero meu clone pronto</a></p>
       </div>
     </section>
 
     <section class="secao" id="o-dia" aria-labelledby="t-dia">
-      <div class="faixa estreita">
-        <p class="secao__eyebrow">O seu dia</p>
-        <h2 id="t-dia">Grave até as 11h. Receba no mesmo dia ou em até 24 horas.</h2>
-        <ol class="dia">
-          <li><span class="dia__quando">Logo depois da compra</span><span class="dia__oque">Formulário, contrato e termo de imagem e voz, assinados pela internet</span><span class="dia__quem">Você, cerca de 15 min</span></li>
-          <li><span class="dia__quando">Em seguida</span><span class="dia__oque">Conta da HeyGen e assinatura do plano, na sua conta e no seu cartão</span><span class="dia__quem">Você, com o nosso passo a passo, cerca de 15 min</span></li>
-          <li><span class="dia__quando">Antes da sessão</span><span class="dia__oque">Take de teste de 1 minuto</span><span class="dia__quem">Você grava; a gente responde em até 30 min, em [HORARIO_DE_ATENDIMENTO]</span></li>
-          <li><span class="dia__quando">Até as 11h</span><span class="dia__oque">Gravação, voz incluída</span><span class="dia__quem">Você, com roteiro</span></li>
-          <li><span class="dia__quando">Até 1 h depois do envio</span><span class="dia__oque">Conferência Técnica</span><span class="dia__quem">A gente, em [HORARIO_DE_ATENDIMENTO]</span></li>
-          <li><span class="dia__quando">Em seguida</span><span class="dia__oque">Montagem na sua conta e dicionário de pronúncia</span><span class="dia__quem">Você sobe o material e grava a autorização; a plataforma processa; a gente monta o dicionário</span></li>
-          <li><span class="dia__quando">Em seguida</span><span class="dia__oque">3 testes, até 2 rodadas</span><span class="dia__quem">Você gera; a gente avalia, cerca de 1 h por rodada</span></li>
-          <li><span class="dia__quando">No fim do dia, ou em até 24 horas</span><span class="dia__oque">Entrega: kit, treino e o seu primeiro vídeo pronto</span><span class="dia__quem">A gente</span></li>
-        </ol>
-        <p class="estimativa">Do começo da gravação à entrega: cerca de 6 a 7 horas. É estimativa: ainda não medimos com clientes.</p>
-
-        <div class="condicoes">
-          <h3>No mesmo dia ou em até 24 horas, com 3 condições</h3>
-          <p>As 24 horas contam do início do desenvolvimento, que começa quando você envia todas as imagens e vídeos pedidos no guia de gravação.</p>
-          <ol>
-            <li>A gravação começa até as 11h de um dia útil.</li>
-            <li>O seu plano da HeyGen está ativo.</li>
-            <li>O material passa na conferência. Se precisar regravar uma parte, as 24 horas contam do novo envio completo.</li>
-          </ol>
-          <p>A plataforma processa o clone e os vídeos no tempo dela, que pode levar horas. Se ela atrasar, a gente avisa assim que souber e entrega assim que ela liberar.</p>
-          <p>Gravou depois das 11h? Recebe no dia útil seguinte. São até 1 gravações por dia útil: a gente marca a sua no próximo horário livre.</p>
+      <div class="faixa">
+        <div class="dia-grade">
+          <figure class="foto foto--alta"><img src="img/IMG23A.jpg" alt="Pessoa tranquila tomando café diante do notebook" loading="lazy" width="720" height="1274"></figure>
+          <div>
+            <p class="selo-topo selo-topo--esq">O seu dia</p>
+            <h2 id="t-dia">Grave até as 11h. Receba no mesmo dia ou em até 24 horas.</h2>
+            <ol class="trilha">
+              <li><b>Compra</b><span>contrato e termo, pela internet</span></li>
+              <li><b>Take de teste</b><span>1 minuto, antes da sessão</span></li>
+              <li><b>Gravação</b><span>até as 11h, com roteiro</span></li>
+              <li><b>Conferência</b><span>até 1 h depois do envio</span></li>
+              <li><b>Montagem + 3 testes</b><span>na sua conta</span></li>
+              <li><b>Entrega</b><span>kit, treino e o seu primeiro vídeo</span></li>
+            </ol>
+            <div class="condicoes">
+              <h3>No mesmo dia ou em até 24 horas, com 3 condições</h3>
+              <ul class="chips chips--cond">
+                <li>1 · Gravação começa até as 11h de um dia útil</li>
+                <li>2 · Plano da HeyGen ativo</li>
+                <li>3 · Material aprovado na conferência</li>
+              </ul>
+              <details class="mais">
+                <summary>Como conta o prazo</summary>
+                <p>As 24 horas contam do início do desenvolvimento, que começa quando você envia todas as imagens e vídeos pedidos no guia de gravação. Se precisar regravar uma parte, as 24 horas contam do novo envio completo.</p>
+                <p>A plataforma processa o clone e os vídeos no tempo dela, que pode levar horas. Se ela atrasar, a gente avisa assim que souber e entrega assim que ela liberar.</p>
+                <p>Gravou depois das 11h? Recebe no dia útil seguinte. São até 1 gravações por dia útil: a gente marca a sua no próximo horário livre.</p>
+              </details>
+              <details class="mais">
+                <summary>Ver o dia hora a hora</summary>
+                <ol class="dia">
+                  <li><span class="dia__quando">Logo depois da compra</span><span class="dia__oque">Formulário, contrato e termo de imagem e voz, assinados pela internet</span><span class="dia__quem">Você, cerca de 15 min</span></li>
+                  <li><span class="dia__quando">Em seguida</span><span class="dia__oque">Conta da HeyGen e assinatura do plano, na sua conta e no seu cartão</span><span class="dia__quem">Você, com o nosso passo a passo, cerca de 15 min</span></li>
+                  <li><span class="dia__quando">Antes da sessão</span><span class="dia__oque">Take de teste de 1 minuto</span><span class="dia__quem">Você grava; a gente responde em até 30 min, em [HORARIO_DE_ATENDIMENTO]</span></li>
+                  <li><span class="dia__quando">Até as 11h</span><span class="dia__oque">Gravação, voz incluída</span><span class="dia__quem">Você, com roteiro</span></li>
+                  <li><span class="dia__quando">Até 1 h depois do envio</span><span class="dia__oque">Conferência Técnica</span><span class="dia__quem">A gente, em [HORARIO_DE_ATENDIMENTO]</span></li>
+                  <li><span class="dia__quando">Em seguida</span><span class="dia__oque">Montagem na sua conta e dicionário de pronúncia</span><span class="dia__quem">Você sobe o material e grava a autorização; a plataforma processa; a gente monta o dicionário</span></li>
+                  <li><span class="dia__quando">Em seguida</span><span class="dia__oque">3 testes, até 2 rodadas</span><span class="dia__quem">Você gera; a gente avalia, cerca de 1 h por rodada</span></li>
+                  <li><span class="dia__quando">No fim do dia, ou em até 24 horas</span><span class="dia__oque">Entrega: kit, treino e o seu primeiro vídeo pronto</span><span class="dia__quem">A gente</span></li>
+                </ol>
+                <p class="estimativa">Do começo da gravação à entrega: cerca de 6 a 7 horas. É estimativa: ainda não medimos com clientes.</p>
+              </details>
+            </div>
+            <p><a class="botao" href="#comprar" data-abrir-contrato>Quero meu clone pronto</a></p>
+          </div>
         </div>
-        <p class="centro"><a class="botao" href="#comprar">Quero meu clone pronto</a></p>
       </div>
     </section>
 
     <section class="secao secao--alt" id="quem-faz" aria-labelledby="t-quem">
       <div class="faixa estreita autor">
-        <div class="monograma" aria-hidden="true">GF</div>
+        <figure class="autor__foto">
+          <img src="img/clone-gustavo.jpg" alt="Quadro do vídeo desta página, falado pelo clone de IA do Gustavo" loading="lazy" width="720" height="1280">
+          <figcaption>Quadro do vídeo desta página: é o clone de IA dele</figcaption>
+        </figure>
         <div>
-          <p class="secao__eyebrow">Quem faz</p>
+          <p class="selo-topo selo-topo--esq">Quem faz</p>
           <h2 id="t-quem">Gustavo Fonseca. Cada clone passa pelo olho dele.</h2>
-          <ul class="lista">
-            <li>O vídeo desta página foi falado pelo clone dele, feito na conta dele.</li>
-            <li>A conferência da gravação tem um script próprio, testado em 14/12/2026 com arquivos de teste.</li>
+          <ul class="chips chips--col">
+            <li>✓ O vídeo desta página foi falado pelo clone dele, feito na conta dele</li>
+            <li>✓ A conferência tem um script próprio, testado em 14/12/2026 com arquivos de teste</li>
           </ul>
         </div>
       </div>
@@ -162,20 +218,16 @@
 
     <section class="secao secao--clara" id="comprar" aria-labelledby="t-comprar">
       <div class="faixa estreita">
-        <p class="secao__eyebrow">Quanto custa</p>
-        <h2 id="t-comprar">O que você leva e quanto custa</h2>
-        <div class="tabela-rola">
-          <table class="valor">
-            <thead><tr><th scope="col">O que você leva</th><th scope="col">No preço</th></tr></thead>
-            <tbody>
-              <tr><td>Montagem do clone</td><td>incluso</td></tr>
-              <tr><td>Conferência, 3 testes, voz e pronúncia, kit, treino e suporte de 30 dias</td><td>incluso</td></tr>
-              <tr><td>Brinde: Seu Primeiro Vídeo Pronto</td><td>incluso</td></tr>
-              <tr><td>Garantia de Entrega</td><td>incluso</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="frase-valor">Custa mais que uma montagem avulsa. A diferença paga a conferência antes de subir, os 3 testes com critério escrito, a garantia de entrega e o prazo de até 24 horas, com as 3 condições.</p>
+        <p class="selo-topo selo-topo--claro">Quanto custa</p>
+        <h2 id="t-comprar" class="centro">Seu clone pronto. Tudo incluso.</h2>
+        <ul class="inclusos">
+          <li>Montagem do clone</li>
+          <li>Conferência e 3 testes</li>
+          <li>Voz e pronúncia</li>
+          <li>Kit, treino e suporte de 30 dias</li>
+          <li>Brinde: Seu Primeiro Vídeo Pronto</li>
+          <li>Garantia de Entrega</li>
+        </ul>
 
         <div class="precos">
           <div class="preco">
@@ -190,31 +242,52 @@
           </div>
         </div>
 
-        <h3 id="antes">Antes de comprar, leia</h3>
-        <dl class="antes">
-          <div><dt>A mensalidade da plataforma</dt><dd>Você assina a HeyGen na sua conta e paga direto a ela, em dólar, no seu cartão: US$ 29 por mês no Creator ou US$ 49 no Pro (preços de 14/12/2026, que podem mudar). Em reais, cerca de [VALOR_EM_REAIS_CREATOR] e [VALOR_EM_REAIS_PRO] por mês, com câmbio e IOF de [DATA_DO_CAMBIO]. Assina no dia da compra, antes da gravação, porque a entrega é no mesmo dia ou em até 24 horas. Use um cartão que aceite compra internacional. A devolução da mensalidade segue a política da HeyGen: em regra, ela não devolve. Os vídeos desta página usam o Avatar 6 Pro, do plano Pro.</dd></div>
-          <div><dt>Os testes e o brinde gastam crédito seu</dt><dd>Até 280 dos 1.000 créditos do mês no Pro, ou até 140 dos 600 no Creator, com até 2 rodadas de teste.</dd></div>
-          <div><dt>Se o clone precisar ser refeito</dt><dd>A conta da HeyGen pode vir com 1 vaga de clone. Se o primeiro clone sair ruim e precisar ser refeito, há dois caminhos: apagar e recriar, se a HeyGen permitir, ou pagar à HeyGen uma vaga extra, de US$ 29 por mês (preço de 14/12/2026). A escolha é sua, e a gente explica o custo antes.</dd></div>
-          <div><dt>O prazo</dt><dd>No mesmo dia da gravação ou em até 24 horas do início do desenvolvimento, que começa quando você envia todas as imagens e vídeos pedidos, com as <a href="#o-dia">3 condições</a>.</dd></div>
-          <div><dt>O que não está incluso</dt><dd>Vídeos produzidos todo mês, gestão de redes, tráfego, roteiros semanais e qualquer resultado de alcance, seguidores ou vendas.</dd></div>
-          <div><dt>7 dias para desistir</dt><dd>Contados da data da compra, com 100% de volta, sem multa e sem pedir motivo, pela Kiwify ou pelo nosso WhatsApp ou e-mail. A mensalidade da HeyGen é um acordo seu com ela e fica fora dessa devolução: cancele lá para não renovar. <a href="garantia.html" target="_blank" rel="noopener">Política de Garantia</a>.</dd></div>
-          <div><dt>Garantia de Entrega</dt><dd>Se, depois de 2 rodadas de teste, o clone não passar nos 3 testes pelo critério escrito, você escolhe: mais uma rodada, sem cobrança nossa (ela gasta até 120 créditos do seu plano no Pro, ou 60 no Creator), ou 100% do que você pagou de volta. Prazo e exclusões na <a href="garantia.html" target="_blank" rel="noopener">Política de Garantia</a>.</dd></div>
-          <div><dt>Os seus dados</dt><dd>Rosto e voz são tratados como dados biométricos (dado sensível). Você autoriza o uso deles num termo à parte, assinado depois da compra e antes de gravar (<a href="termo-imagem-e-voz.html" target="_blank" rel="noopener">Termo de Imagem e Voz</a>). Se não quiser assinar, devolvemos 100% do que você pagou. A HeyGen e o Google Drive guardam dados fora do Brasil (<a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>).</dd></div>
-          <div><dt>A HeyGen</dt><dd>É uma empresa independente. O Clone Digital não é da HeyGen nem parceiro oficial dela.</dd></div>
-          <div><dt>Quem vende</dt><dd>[RAZAO_SOCIAL], CNPJ [CNPJ], [ENDERECO]. Contato: [EMAIL] e WhatsApp [WHATSAPP], em [HORARIO_DE_ATENDIMENTO].</dd></div>
-        </dl>
+        <ul class="avisos">
+          <li><b>HeyGen à parte</b><span>US$ 29 ou US$ 49 por mês, pagos direto a ela</span></li>
+          <li><b>Crédito seu</b><span>os testes e o brinde gastam crédito do seu plano</span></li>
+          <li><b>7 dias</b><span>para desistir, com 100% do que pagou aqui de volta</span></li>
+        </ul>
 
-        <div class="sumario" id="resumo-do-contrato">
-          <h3>Resumo do contrato</h3>
-          <div class="sumario__texto">
+        <dialog class="modal" id="modal-contrato" aria-labelledby="t-modal">
+          <div class="modal__caixa">
+            <header class="modal__topo">
+              <h2 id="t-modal">Antes de comprar, leia</h2>
+              <button type="button" class="modal__fechar" data-fechar-contrato aria-label="Fechar">×</button>
+            </header>
+            <div class="modal__corpo" id="modal-corpo" tabindex="0">
+              <dl class="antes" id="antes">
+                <div><dt>A mensalidade da plataforma</dt><dd>Você assina a HeyGen na sua conta e paga direto a ela, em dólar, no seu cartão: US$ 29 por mês no Creator ou US$ 49 no Pro (preços de 14/12/2026, que podem mudar). Em reais, cerca de [VALOR_EM_REAIS_CREATOR] e [VALOR_EM_REAIS_PRO] por mês, com câmbio e IOF de [DATA_DO_CAMBIO]. Assina no dia da compra, antes da gravação, porque a entrega é no mesmo dia ou em até 24 horas, com as 3 condições. Use um cartão que aceite compra internacional. A devolução da mensalidade segue a política da HeyGen: em regra, ela não devolve. Os vídeos desta página usam o Avatar 6 Pro, do plano Pro.</dd></div>
+                <div><dt>Os testes e o brinde gastam crédito seu</dt><dd>Até 280 dos 1.000 créditos do mês no Pro, ou até 140 dos 600 no Creator, com até 2 rodadas de teste.</dd></div>
+                <div><dt>Se o clone precisar ser refeito</dt><dd>A conta da HeyGen pode vir com 1 vaga de clone. Se o primeiro clone sair ruim e precisar ser refeito, há dois caminhos: apagar e recriar, se a HeyGen permitir, ou pagar à HeyGen uma vaga extra, de US$ 29 por mês (preço de 14/12/2026). A escolha é sua, e a gente explica o custo antes.</dd></div>
+                <div><dt>O prazo</dt><dd>No mesmo dia da gravação ou em até 24 horas do início do desenvolvimento, que começa quando você envia todas as imagens e vídeos pedidos, com as 3 condições: gravação começada até as 11h de um dia útil, plano da HeyGen ativo e material aprovado na conferência.</dd></div>
+                <div><dt>O que não está incluso</dt><dd>Vídeos produzidos todo mês, gestão de redes, tráfego, roteiros semanais e qualquer resultado de alcance, seguidores ou vendas.</dd></div>
+                <div><dt>7 dias para desistir</dt><dd>Contados da data da compra, com 100% de volta, sem multa e sem pedir motivo, pela Kiwify ou pelo nosso WhatsApp ou e-mail. A mensalidade da HeyGen é um acordo seu com ela e fica fora dessa devolução: cancele lá para não renovar. <a href="garantia.html" target="_blank" rel="noopener">Política de Garantia</a>.</dd></div>
+                <div><dt>Garantia de Entrega</dt><dd>Se, depois de 2 rodadas de teste, o clone não passar nos 3 testes pelo critério escrito, você escolhe: mais uma rodada, sem cobrança nossa (ela gasta até 120 créditos do seu plano no Pro, ou 60 no Creator), ou 100% do que você pagou de volta. Prazo e exclusões na <a href="garantia.html" target="_blank" rel="noopener">Política de Garantia</a>.</dd></div>
+                <div><dt>Os seus dados</dt><dd>Rosto e voz são tratados como dados biométricos (dado sensível). Você autoriza o uso deles num termo à parte, assinado depois da compra e antes de gravar (<a href="termo-imagem-e-voz.html" target="_blank" rel="noopener">Termo de Imagem e Voz</a>). Se não quiser assinar, devolvemos 100% do que você pagou. A HeyGen e o Google Drive guardam dados fora do Brasil (<a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>).</dd></div>
+                <div><dt>A HeyGen</dt><dd>A HeyGen é uma empresa independente. O Clone Digital não é da HeyGen nem parceiro oficial dela.</dd></div>
+                <div><dt>Quem vende</dt><dd>[RAZAO_SOCIAL], CNPJ [CNPJ], [ENDERECO]. Contato: [EMAIL] e WhatsApp [WHATSAPP], em [HORARIO_DE_ATENDIMENTO].</dd></div>
+              </dl>
+              <div class="sumario" id="resumo-do-contrato">
+                <h3>Resumo do contrato</h3>
+                <div class="sumario__texto">
 <p>Versão de [DATA_DA_REVISAO].</p>
 <p>Leia antes de comprar. O contrato completo está nos <a href="termos.html">Termos de Contratação</a>.</p>
 <ol><li>Quem vende: [RAZAO_SOCIAL], CNPJ [CNPJ], [ENDERECO]. Atendimento pelo WhatsApp [WHATSAPP] e pelo e-mail [EMAIL], em [HORARIO_DE_ATENDIMENTO]. O pagamento é feito pela Kiwify, e na fatura do cartão a compra aparece como Kiwify.</li><li>O que você recebe: o seu clone de IA, com o seu rosto e a sua voz, pronto e testado, na sua conta da HeyGen. Inclui gravação guiada, conferência técnica, montagem na sua conta, voz e pronúncia, calibração com 3 testes, kit de uso, treino rápido e 30 dias de suporte. De brinde, Seu Primeiro Vídeo Pronto: um vídeo de até 60 segundos, que você gera e nós editamos.</li><li><strong>Não está incluído:</strong> vídeos todo mês, gestão de redes, tráfego pago, edição além do brinde e entrar na sua conta. <strong>Não prometemos alcance, seguidores, clientes nem vendas.</strong></li><li><strong>A HeyGen é paga à parte, por você, direto a ela.</strong> Você cria a conta no seu nome e assina o plano no dia da compra, em dólar, no cartão que faz compra internacional, com câmbio e IOF: US$ 29 por mês no Creator ou US$ 49 no Pro (preços de 14/12/2026, que podem mudar). <strong>A devolução da mensalidade segue a política da HeyGen: em regra, ela não devolve.</strong> Se você cancelar, o clone fica bloqueado ou cai para o plano gratuito, sem uso comercial.</li><li><strong>Os testes e o brinde gastam créditos do seu plano:</strong> até 280 dos 1.000 créditos do mês no Pro, ou até 140 dos 600 no Creator.</li><li>Preço: R$ 3.700 à vista, no cartão ou no Pix, ou no cartão em até 6 parcelas: 6 parcelas mensais de [VALOR_DA_PARCELA], <strong>total de [TOTAL_PARCELADO], com juros de [JUROS_DO_PARCELAMENTO]</strong>. Sem boleto. Sem mensalidade com a gente. A nota fiscal é nossa, pelo valor total pago.</li><li>Prazo: <strong>o clone fica pronto no mesmo dia em que você grava ou em até 24 horas, contadas do início do desenvolvimento, depois do envio de todas as imagens e vídeos necessários, com 3 condições: (1) a gravação começa até as 11h de um dia útil; (2) o seu plano da HeyGen está ativo; (3) o material passa na conferência (se precisar regravar uma parte, as 24 horas contam do novo envio completo).</strong> A plataforma processa o clone e os vídeos no tempo dela, que pode levar horas: <strong>se ela atrasar, avisamos assim que soubermos e entregamos assim que ela liberar.</strong> Gravou depois das 11h, recebe no dia útil seguinte. Sem atraso, do começo da gravação à entrega são cerca de 6 a 7 horas (estimativa).</li><li><strong>O prazo muda</strong> se a HeyGen atrasar ou sair do ar, se a conferência pedir para regravar, se você ainda não tiver o plano ativo ou se o dia estiver cheio (até 1 gravações por dia útil). Se atrasarmos por culpa nossa, você escolhe: terminamos o serviço, outro equivalente ou 100% de volta.</li><li>7 dias para desistir, contados da compra: 100% de volta, sem multa e sem precisar dar motivo, mesmo com o serviço começado ou entregue. Peça direto na Kiwify, em <a href="https://reembolso.kiwify.com.br" target="_blank" rel="noopener">reembolso.kiwify.com.br</a>, ou a nós, pelo WhatsApp ou pelo e-mail. Pedido a nós: fazemos o reembolso pelo painel da Kiwify em até 1 dia útil. Pedido na Kiwify: pela regra dela, fica pendente até completar 7 dias da compra. Para comprar, você pede que o serviço comece já, e isso não tira os 7 dias.</li><li>Se você desistir: apagamos as suas gravações e mandamos o registro. <strong>Você se obriga a apagar, na sua conta, o avatar e a voz criados no serviço. A devolução dos 7 dias não inclui a mensalidade da HeyGen;</strong> para não renovar, você cancela lá. A devolução nunca depende de nada disso.</li><li>Garantia de Entrega: se, depois de 2 rodadas de teste, o clone não passar nos 3 testes pelo critério escrito, você escolhe: mais uma rodada, sem cobrança nossa (a rodada extra gasta créditos do seu plano), ou 100% de volta. Vale até você aprovar a entrega. <strong>Não cobre: passo fora do guia depois de avisado, mudança da HeyGen, uso fora das Regras de Uso, resultado de alcance ou de venda e gosto pessoal fora do critério.</strong></li><li><strong>O que você faz:</strong> preenche o formulário, assina os Termos e o Termo de Imagem e Voz, cria a conta e assina o plano, grava com o nosso roteiro, sobe os arquivos aprovados, grava a autorização da HeyGen, gera os testes e o brinde e aprova. Nunca pedimos a sua senha e nunca entramos na sua conta.</li><li><strong>Você responde pelo que o clone diz.</strong> Todo vídeo leva o aviso de IA. <strong>É proibido usar o clone para outra pessoa, golpe, política, menores, diagnóstico, receita ou promessa de saúde, depoimento falso, promessa de resultado e os outros usos das Regras de Uso.</strong> Em uso grave ou repetido, suspendemos o suporte e pedimos que você apague o clone.</li><li>Seus dados: rosto e voz são tratados como dados biométricos (dado sensível), por isso há um termo separado, com uma caixa para cada uso, assinado depois da compra e antes de gravar. Se você não quiser assinar, devolvemos 100% do que você pagou. <strong>As gravações passam por serviços fora do Brasil</strong> (Google Drive e HeyGen). Apagamos a nossa cópia 30 dias depois da entrega. Você pode revogar o termo e pedir acesso, correção ou exclusão quando quiser, de graça.</li></ol>
 <p>Documentos completos: <a href="termos.html">Termos de Contratação</a> · <a href="termo-imagem-e-voz.html">Termo de Imagem e Voz</a> · <a href="regras-de-uso.html">Regras de Uso</a> · <a href="garantia.html">Política de Garantia</a> · <a href="privacidade.html">Política de Privacidade</a></p>
 </div>
-        </div>
+                <p class="sumario__links">Documentos completos: <a href="termos.html" target="_blank" rel="noopener">Termos de Contratação</a> · <a href="regras-de-uso.html" target="_blank" rel="noopener">Regras de Uso</a> · <a href="garantia.html" target="_blank" rel="noopener">Política de Garantia</a> · <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p>
+              </div>
+              <p class="modal__fim" id="modal-fim">Fim do resumo.</p>
+            </div>
+            <footer class="modal__rodape">
+              <p class="modal__dica" id="modal-dica" aria-live="polite">Role até o fim para liberar o botão.</p>
+              <button type="button" class="botao botao--grande botao--bloqueado" id="aceito-contrato" aria-disabled="true">Li e aceito. Continuar</button>
+            </footer>
+          </div>
+        </dialog>
 
-        <form class="aceites" id="aceites" novalidate>
+        <form class="aceites" id="aceites" novalidate autocomplete="off">
+          <p class="centro"><button type="button" class="link-contrato" data-abrir-contrato>Ler o resumo do contrato</button></p>
           <fieldset>
             <legend>Para seguir para o pagamento, marque as 4 caixas</legend>
             <label class="aceite"><input type="checkbox" name="c1" data-aceite="c1"><span>Li o resumo do contrato e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Contratação</a> e as <a href="regras-de-uso.html" target="_blank" rel="noopener">Regras de Uso</a>.</span></label>
@@ -231,8 +304,8 @@
 
     <section class="secao perguntas" id="perguntas" aria-labelledby="t-perguntas">
       <div class="faixa estreita">
-        <p class="secao__eyebrow">Perguntas</p>
-        <h2 id="t-perguntas">Perguntas frequentes</h2>
+        <p class="selo-topo">Perguntas</p>
+        <h2 id="t-perguntas" class="centro">Perguntas frequentes</h2>
         <details><summary>Não sei mexer nisso. Vou conseguir?</summary><p>A parte técnica é nossa. Os seus passos são guiados, curtos, com mensagem e tela. Dentro da HeyGen, quem clica é você, na sua conta. Se quiser, a gente acompanha numa chamada de vídeo, com a sua tela.</p></details>
         <details><summary>Por que vocês não entram na minha conta?</summary><p>Porque a conta e a senha são suas. A gente nunca pede senha.</p></details>
         <details><summary>Fica pronto no mesmo dia?</summary><p>No mesmo dia ou em até 24 horas do início do desenvolvimento. O desenvolvimento começa quando você envia todas as imagens e vídeos pedidos no guia de gravação. São 3 condições:</p><ol><li>A gravação começa até as 11h de um dia útil.</li><li>O seu plano da HeyGen está ativo.</li><li>O material passa na conferência. Se precisar regravar uma parte, as 24 horas contam do novo envio completo.</li></ol><p>A plataforma processa o clone e os vídeos no tempo dela, que pode levar horas. Se ela atrasar, a gente avisa assim que souber e entrega assim que ela liberar.</p><p>São até 1 gravações por dia útil.</p></details>
@@ -247,12 +320,13 @@
         <details><summary>Quanto tempo leva a gravação?</summary><p>É uma sessão só, com roteiro pronto e voz incluída, de cerca de 1h30, que a gente marca com você depois da compra. No resto do dia, são passos curtos, cerca de 2 h. É estimativa; ainda não medimos com clientes.</p></details>
         <details><summary>Minha profissão tem conselho (medicina, direito)?</summary><p>A gente pergunta no formulário de entrada e fala com você antes de gravar. Médico, dentista, psicólogo, advogado e outras profissões com conselho: você aprova cada roteiro antes de gerar e põe no vídeo ou na legenda o seu nome, o número do conselho e o aviso de IA. O clone não diagnostica, não receita e não promete cura (<a href="regras-de-uso.html" target="_blank" rel="noopener">Regras de Uso</a>). As regras do seu conselho valem para você, e a gente não dá parecer sobre elas.</p></details>
         <details><summary>Para quem não é?</summary><p>Não é para clonar outra pessoa, nem para esconder que é IA. Não é para uso político, nem para menor de 18 anos. Não é para quem quer vídeo produzido todo mês, nem para quem não quer gravar uma vez ou pagar a plataforma.</p></details>
-        <p class="centro mt"><a class="botao" href="#comprar">Quero meu clone pronto</a></p>
+        <p class="centro mt"><a class="botao" href="#comprar" data-abrir-contrato>Quero meu clone pronto</a></p>
         <p class="centro nota-cta">Ainda com dúvida? <a data-whatsapp="Olá! Tenho uma dúvida sobre o Clone Digital." href="#">Fale com a gente no WhatsApp</a>.</p>
       </div>
     </section>
 
   </div>
+</main>
 </main>
 
 <footer class="rodape">
@@ -276,7 +350,7 @@
 
 <div class="barra-fixa" id="barra-fixa" hidden>
   <span><strong>Clone Digital</strong><br>R$ 3.700 à vista</span>
-  <a class="botao" href="#comprar">Quero o meu</a>
+  <a class="botao" href="#comprar" data-abrir-contrato>Quero o meu</a>
 </div>
 
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
