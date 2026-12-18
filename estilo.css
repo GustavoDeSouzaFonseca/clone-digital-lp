@@ -13,7 +13,7 @@
   --tinta-suave: #4a4246;
   --linha-clara: rgba(18, 16, 18, 0.14);
   --raio: 14px;
-  --fonte: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte: "Poppins", "Poppins Reserva", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -408,3 +408,9 @@ html.modal-aberto { overflow: hidden; }
   .estados span { font-size: 0.82rem; }
   .foto--cartao img { min-height: 0; max-height: 380px; aspect-ratio: 4 / 5; }
 }
+
+/* Fonte reserva com as medidas da Poppins: a troca de fonte não empurra a página (CLS) */
+@font-face { font-family: "Poppins Reserva"; src: local("Arial"), local("Helvetica"); ascent-override: 93.62%; descent-override: 31.21%; line-gap-override: 8.92%; size-adjust: 112.16%; }
+
+/* <picture> (WebP) não muda o layout das fotos */
+picture { display: contents; }

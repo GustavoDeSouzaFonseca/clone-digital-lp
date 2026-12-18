@@ -1,6 +1,6 @@
 # Clone Digital
 
-> Serviço de clone de IA pronto: montamos o seu avatar com o seu rosto e a sua voz na sua conta da HeyGen, conferimos a gravação e testamos em 3 vídeos antes de entregar.
+> Clone de IA pronto: montamos o seu avatar com o seu rosto e a sua voz na sua conta da HeyGen, conferimos a gravação e testamos em 3 vídeos.
 
 O Clone Digital é um serviço feito no Brasil, em português: não é curso. O cliente grava uma vez, com roteiro; a gravação é conferida antes de subir; o clone é montado na conta da HeyGen do próprio cliente e avaliado em 3 vídeos de teste antes da entrega. A assinatura da HeyGen é do cliente, paga direto a ela. Todo vídeo feito com o clone deve avisar que é IA.
 
