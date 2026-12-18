@@ -12,6 +12,7 @@
   var PADRAO = {
     checkoutUrl: '',
     pixelId: '',
+    gaId: '',
     videoUrl: '',
     capaUrl: '',
     pitchSegundos: null,
@@ -57,15 +58,34 @@
     }
   }
 
+  /* Google Analytics 4: só com GA_ID preenchido e só depois do "Aceitar" */
+  function carregarGA() {
+    var id = String(CONFIG.gaId || '');
+    if (window.gtag || !/^G-[A-Z0-9]{4,20}$/.test(id)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    window.gtag('js', new Date());
+    window.gtag('config', id, { anonymize_ip: true });
+    var t = doc.createElement('script');
+    t.async = true;
+    t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    doc.head.appendChild(t);
+  }
+
+  function medir() { carregarPixel(); carregarGA(); }
+
   function evento(nome, dados) {
     if (typeof window.fbq === 'function') window.fbq('trackCustom', nome, dados || {});
+    if (typeof window.gtag === 'function') window.gtag('event', nome, dados || {});
   }
 
   /* ---------- Cookies ---------- */
   function cookies() {
     var caixa = doc.getElementById('cookies');
     var escolha = guardar.ler('cp_cookies');
-    if (escolha === 'sim') carregarPixel();
+    if (escolha === 'sim') medir();
+    if (CONFIG.gaId) Array.prototype.forEach.call(doc.querySelectorAll('[data-so-ga]'), function (el) { el.hidden = false; });
     if (!caixa) return;
     if (escolha === null) caixa.hidden = false;
     caixa.addEventListener('click', function (e) {
@@ -75,10 +95,11 @@
       guardar.gravar('cp_cookies', v);
       caixa.hidden = true;
       if (v === 'sim') {
-        carregarPixel();
+        medir();
         if (typeof window.fbq === 'function') window.fbq('consent', 'grant');
-      } else if (typeof window.fbq === 'function') {
-        window.fbq('consent', 'revoke');
+      } else {
+        if (typeof window.fbq === 'function') window.fbq('consent', 'revoke');
+        if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'denied' });
       }
       atualizarBarraFixa();
     });

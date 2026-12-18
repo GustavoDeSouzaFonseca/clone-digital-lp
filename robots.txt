@@ -1,0 +1,51 @@
+# Clone Digital · robots.txt
+# Buscadores e IAs podem ler a página de venda; a página de obrigado fica de fora.
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /obrigado.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /obrigado.html
+
+Sitemap: https://clone-digital.gfsoftware.tech/sitemap.xml
