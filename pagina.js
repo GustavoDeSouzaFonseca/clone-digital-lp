@@ -158,14 +158,18 @@
   /* ---------- Revelar a página no preço do vídeo ---------- */
   var revelado = false;
   var comprarVisivel = false;
+  // v3: quem assistiu até o preço vê a página aberta por 24 horas naquele navegador; depois, assiste de novo.
+  var VALIDADE_REVELADO = 24 * 60 * 60 * 1000;
+  function reveladoValido() {
+    var ate = Number(guardar.ler('cp_revelado_ate'));
+    return ate > Date.now();
+  }
 
   function revelar() {
     if (revelado) return;
     revelado = true;
     Array.prototype.forEach.call(doc.querySelectorAll('[data-depois-do-pitch]'), function (el) { el.hidden = false; });
-    var ler = doc.getElementById('mostrar-tudo');
-    if (ler) ler.hidden = true;
-    guardar.gravar('cp_revelado', '1');
+    guardar.gravar('cp_revelado_ate', String(Date.now() + VALIDADE_REVELADO));
     atualizarBarraFixa();
   }
 
@@ -181,7 +185,7 @@
     var alvo = doc.getElementById(id);
     if (!alvo) return false;
     var escondido = alvo.closest('[data-depois-do-pitch]');
-    if (escondido && escondido.hidden) revelar();
+    if (escondido && escondido.hidden) return false;
     window.requestAnimationFrame(function () {
       alvo.scrollIntoView({ block: 'start' });
       var foco = alvo.querySelector('h2, h1') || alvo;
@@ -229,32 +233,88 @@
 
   var ICONE_SOM = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1A9 9 0 0 0 14 3.2z"/></svg>';
 
+  // v3: sem os controles do navegador. A barra é nossa e não deixa pular:
+  // anda rápido no começo e desacelera (raiz quadrada do tempo assistido).
+  function barraVisual(t, dur) {
+    if (!dur || !isFinite(dur) || dur <= 0) return 0;
+    var p = Math.min(1, Math.max(0, t / dur));
+    return Math.sqrt(p);
+  }
+
   function montarMp4(caixa, url) {
     var v = doc.createElement('video');
     v.setAttribute('playsinline', '');
     v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('disablepictureinpicture', '');
+    v.setAttribute('controlslist', 'nodownload nofullscreen noplaybackrate noremoteplayback');
+    v.disableRemotePlayback = true;
     v.muted = true;
     v.autoplay = true;
+    v.controls = false;
     v.preload = 'metadata';
     if (preenchido(CONFIG.capaUrl)) v.poster = CONFIG.capaUrl;
     v.src = url;
     caixa.appendChild(v);
+
+    var barra = doc.createElement('div');
+    barra.className = 'player__barra';
+    barra.setAttribute('aria-hidden', 'true');
+    barra.innerHTML = '<span></span>';
+    var preenche = barra.firstChild;
+    caixa.appendChild(barra);
+
+    var pausa = doc.createElement('button');
+    pausa.type = 'button';
+    pausa.className = 'player__pausa';
+    pausa.hidden = true;
+    pausa.innerHTML = '<span>▶ Toque para continuar</span>';
+    caixa.appendChild(pausa);
 
     var som = doc.createElement('button');
     som.type = 'button';
     som.className = 'player__som';
     som.innerHTML = ICONE_SOM + '<span>Toque para ouvir do começo</span>';
     caixa.appendChild(som);
-    som.addEventListener('click', function () {
+
+    // o ponto mais longe assistido de verdade; o vídeo nunca passa dele por pulo
+    var maxVisto = 0;
+    var corrigindo = false;
+    v.addEventListener('seeking', function () {
+      if (corrigindo) { corrigindo = false; return; }
+      if (v.currentTime > maxVisto + 1) { corrigindo = true; v.currentTime = maxVisto; }
+    });
+    v.addEventListener('ratechange', function () { if (v.playbackRate !== 1) v.playbackRate = 1; });
+
+    som.addEventListener('click', function (e) {
+      e.stopPropagation();
+      maxVisto = 0;
+      corrigindo = true;
       v.currentTime = 0;
       v.muted = false;
-      v.controls = true;
       var p = v.play();
-      if (p && p.catch) p.catch(function () { /* o visitante aperta o play */ });
+      if (p && p.catch) p.catch(function () { pausa.hidden = false; });
       som.remove();
       if (!comSom) { comSom = true; evento('VSL_Play', { variante: varianteAtual }); }
     });
-    v.addEventListener('timeupdate', function () { progresso(v.currentTime, v.duration); });
+
+    // depois do "ouvir", tocar no vídeo pausa e continua
+    function alternar() {
+      if (som.parentNode) return;
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    }
+    v.addEventListener('click', alternar);
+    pausa.addEventListener('click', function (e) { e.stopPropagation(); alternar(); });
+    v.addEventListener('pause', function () { if (!som.parentNode && !v.ended) pausa.hidden = false; });
+    v.addEventListener('play', function () { pausa.hidden = true; });
+
+    v.addEventListener('timeupdate', function () {
+      if (!v.seeking && v.currentTime <= maxVisto + 1.5) maxVisto = Math.max(maxVisto, v.currentTime);
+      preenche.style.width = (barraVisual(v.currentTime, v.duration) * 100).toFixed(2) + '%';
+      progresso(maxVisto, v.duration);
+    });
+    // se o vídeo não carregar, a página não pode ficar sem preço nem botão
+    v.addEventListener('error', function () { revelar(); });
     var inicio = v.play();
     if (inicio && inicio.catch) inicio.catch(function () { /* autoplay bloqueado: o botão continua */ });
   }
@@ -509,12 +569,10 @@
 
     var temVideo = montarVideo();
     var temPitch = Number(CONFIG.pitchSegundos) > 0;
-    var lerTudo = doc.getElementById('mostrar-tudo');
-    if (lerTudo) lerTudo.addEventListener('click', function () { revelar(); irPara('pra-quem'); });
 
     if (!doc.querySelector('[data-depois-do-pitch]')) {
       revelado = true;
-    } else if (!temVideo || !temPitch || guardar.ler('cp_revelado') === '1') {
+    } else if (!temVideo || !temPitch || reveladoValido()) {
       revelar();
     }
     if (window.location.hash.length > 1) irPara(window.location.hash.slice(1));
