@@ -448,3 +448,75 @@ picture { display: contents; }
   .cookies__botoes { flex-wrap: nowrap; }
   .cookies .botao { flex: 1; padding: 8px 12px; }
 }
+
+/* ===================== site-v6: a oferta (23/12/2026) =====================
+   Só o preço à vista é grande. Parcela, total e juros têm o MESMO tamanho de letra (Decreto 5.903/2006, art. 9º, I). */
+.autor__foto img { height: auto; } /* o atributo height do HTML esticava a foto */
+.oferta__titulo { font-size: clamp(1.9rem, 6vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 28px; text-wrap: balance; }
+.oferta { display: grid; gap: 18px; }
+.passe { --furo: 15px; overflow: clip; container-type: inline-size; background: var(--vinho); color: #fff; border-radius: 26px; padding: 22px 22px 26px; box-shadow: 0 28px 60px -24px rgba(122, 30, 58, 0.65); }
+.passe p { margin: 0; }
+.passe__topo { display: flex; gap: 16px; align-items: center; }
+.passe__fone { position: relative; flex: 0 0 84px; margin: 0; border: 4px solid var(--tinta); border-radius: 16px; overflow: hidden; background: var(--tinta); transform: rotate(-4deg); }
+.passe__fone img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%; }
+.passe__fone figcaption { background: var(--tinta); color: #fff; font-size: 0.66rem; font-weight: 600; text-align: center; padding: 3px 0 1px; white-space: nowrap; }
+.passe .passe__nome { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.passe .passe__desc { color: #fbe3ea; font-size: 0.92rem; line-height: 1.4; margin-top: 4px; }
+.passe .passe__rotulo { margin-top: 24px; font-weight: 600; color: #ffdce6; }
+.passe .passe__valor { font-size: clamp(2.8rem, 24.5cqi, 7rem); font-weight: 700; line-height: 1; letter-spacing: -0.055em; white-space: nowrap; margin: 2px 0 18px; }
+.passe .passe__botao { background: #fff; color: var(--vinho); border-color: #fff; min-height: 64px; font-size: 1.14rem; box-shadow: 0 10px 26px rgba(18, 16, 18, 0.28); transition: transform 0.18s ease; }
+.passe .passe__botao:hover { background: #ffe6ed; color: var(--vinho); transform: translateY(-2px); }
+.passe .passe__garantia { font-size: 0.88rem; color: #fbe3ea; text-align: center; margin-top: 12px; }
+.passe__corte { position: relative; margin: 22px -22px; border-top: 2px dashed rgba(255, 255, 255, 0.4); }
+.passe__corte::before, .passe__corte::after { content: ""; position: absolute; top: calc(var(--furo) * -1 - 1px); width: calc(var(--furo) * 2); height: calc(var(--furo) * 2); border-radius: 50%; background: var(--claro); }
+.passe__corte::before { left: calc(var(--furo) * -1); }
+.passe__corte::after { right: calc(var(--furo) * -1); }
+.passe .passe__ou { font-weight: 600; color: #ffdce6; margin-bottom: 6px; }
+.recibo { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.recibo div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.recibo dd { margin: 0; white-space: nowrap; text-align: right; }
+.passe .passe__economia { margin-top: 14px; font-size: 0.95rem; color: #ffdce6; }
+.passe__economia span { white-space: nowrap; }
+.dentro { background: #fff; border-radius: 26px; border: 1px solid var(--linha-clara); padding: 26px 22px; }
+.dentro h3 { font-size: 1.3rem; margin: 0 0 8px; }
+.dentro__lista { list-style: none; margin: 0 0 26px; padding: 0; }
+.dentro__lista li { position: relative; padding: 11px 0 11px 34px; border-bottom: 1px solid var(--linha-clara); font-weight: 500; }
+.dentro__lista li::before { content: ""; position: absolute; left: 5px; top: 15px; width: 8px; height: 14px; border: solid var(--vinho); border-width: 0 3px 3px 0; transform: rotate(42deg); }
+.fora { margin: 0; }
+.fora div { display: grid; grid-template-columns: 5.2em 1fr; gap: 10px; padding: 8px 0; }
+.fora dt { font-weight: 700; }
+.fora dd { margin: 0; color: var(--tinta-suave); }
+.dentro__vaga { margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(122, 30, 58, 0.09); font-size: 0.95rem; }
+.aceites--painel { margin-top: 18px; background: #fff; border: 1px solid var(--linha-clara); border-radius: 26px; padding: 26px 22px; scroll-margin-top: 12px; counter-reset: ok; }
+.aceites--painel legend { font-size: 1.3rem; line-height: 1.25; margin-bottom: 2px; }
+.aceites__ler { margin: 0 0 12px; }
+.aceites__ler .link-contrato { padding: 6px 0; }
+.aceites--painel .aceite { margin: 0; background: var(--claro); transition: background 0.2s ease; }
+.aceites--painel .aceite:has(input:checked) { background: rgba(122, 30, 58, 0.08); }
+.aceites__grade { display: grid; gap: 10px; }
+.aceites--painel input:checked { counter-increment: ok; }
+.progresso { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; }
+.progresso i { flex: 1; height: 8px; border-radius: 8px; background: rgba(18, 16, 18, 0.13); transition: background 0.3s ease; }
+.progresso span { margin-left: 8px; font-weight: 700; font-size: 0.95rem; color: var(--vinho); font-variant-numeric: tabular-nums; }
+.progresso span::after { content: counter(ok) " de 4"; }
+.aceites:has([name="c1"]:checked) .progresso i:nth-of-type(1), .aceites:has([name="c2"]:checked) .progresso i:nth-of-type(2),
+.aceites:has([name="c3"]:checked) .progresso i:nth-of-type(3), .aceites:has([name="c4"]:checked) .progresso i:nth-of-type(4) { background: var(--vinho); }
+#ir-pagar { transition: background 0.3s ease; }
+#ir-pagar[aria-disabled="false"] { min-height: 68px; font-size: 1.16rem; box-shadow: 0 14px 34px -8px rgba(122, 30, 58, 0.7); animation: liberou 0.5s ease-out 1; }
+@keyframes liberou { 40% { transform: scale(1.025); } }
+@media (min-width: 900px) {
+  .oferta { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 22px; }
+  .passe { padding: 32px 36px 34px; }
+  .passe__corte { margin: 26px -36px; }
+  .passe__fone { flex-basis: 104px; }
+  .passe .passe__nome { font-size: 1.6rem; }
+  .passe .passe__desc { font-size: 1rem; }
+  .recibo { font-size: 1.15rem; }
+  .dentro { padding: 34px 34px; }
+  .aceites--painel { margin-top: 22px; padding: 34px 36px; }
+  .aceites__grade { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { #ir-pagar[aria-disabled="false"] { animation: none; } .passe .passe__botao { transition: none; } }
+@media (max-width: 345px) { .passe, .dentro, .aceites--painel { padding-left: 16px; padding-right: 16px; } .passe__corte { margin-left: -16px; margin-right: -16px; } .recibo { font-size: 0.95rem; } }
+
+.documento { overflow-wrap: anywhere; }

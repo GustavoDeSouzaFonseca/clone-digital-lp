@@ -1,0 +1,98 @@
+/* Clone Digital · página "pronto", sem vídeo (pronto-v1, 23/12/2026). Carrega depois de estilo.css e só vale aqui. */
+.p-hero { background: var(--vinho); padding: 20px 0 0; overflow: hidden; }
+.p-hero__grade { display: grid; gap: 24px; }
+.p-hero h1 { font-size: clamp(2.05rem, 8.6vw, 4.4rem); line-height: 1.05; letter-spacing: -0.03em; margin: 8px 0 14px; text-wrap: balance; }
+.p-hero h1 em { color: #ffc9d8; }
+.p-hero .eyebrow { font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: #ffdce6; margin: 0; }
+.p-hero .sub { color: #fbeaef; margin: 0 0 20px; max-width: 34em; font-size: 1.05rem; }
+.p-hero .botao { background: #fff; color: var(--vinho); border-color: #fff; }
+.p-hero .botao:hover { background: #ffe6ed; color: var(--vinho); }
+.p-hero .nota-cta { color: #fbeaef; }
+.p-fone { margin: 0 auto; width: min(68vw, 270px); }
+.p-fone__tela { border: 9px solid var(--tinta); border-bottom: 0; border-radius: 38px 38px 0 0; overflow: hidden; background: var(--tinta); position: relative; }
+.p-fone img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; }
+.p-fone figcaption { position: absolute; left: 10px; right: 10px; bottom: 12px; background: rgba(18, 16, 18, 0.9); color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 0.78rem; font-weight: 600; line-height: 1.3; text-align: center; }
+@media (min-width: 900px) {
+  .p-hero { padding-top: 48px; }
+  .p-hero__grade { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 64px; align-items: end; }
+  .p-hero__texto { align-self: center; padding-bottom: 56px; }
+  .p-fone { width: 340px; }
+  .p-fone img { aspect-ratio: 9 / 14; }
+}
+.p-titulo { max-width: 17em; text-wrap: balance; }
+.p-lista { list-style: none; margin: 28px 0 0; padding: 0; }
+.p-lista li { display: grid; gap: 2px 32px; padding: 20px 0; border-top: 1px solid var(--linha-clara); }
+.p-lista li:last-child { border-bottom: 1px solid var(--linha-clara); }
+.p-lista b { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.p-lista span { color: var(--tinta-suave); }
+@media (min-width: 760px) { .p-lista li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: baseline; } }
+.p-garantia { margin-top: 32px; padding: 26px 24px; border-radius: 18px; background: var(--claro); color: var(--tinta); }
+.p-garantia h3 { font-size: 1.35rem; }
+.p-garantia p { margin: 0 0 0.8em; }
+.p-garantia p:last-child { margin: 0; font-size: 0.92rem; color: var(--tinta-suave); }
+.p-garantia a { color: var(--vinho); }
+.p-testes { display: grid; gap: 14px; margin-top: 28px; }
+@media (min-width: 760px) { .p-testes { grid-template-columns: 1fr 1fr; } }
+.barra-fixa .botao { white-space: nowrap; }
+/* o atributo height do HTML não pode esticar a foto */
+.autor__foto img { height: auto; }
+
+/* v2: conta dos extras, comparação de 12 meses e prazo */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.vale { margin-top: 28px; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--linha-clara); }
+.vale__conta { width: 100%; border-collapse: collapse; }
+.vale__conta th, .vale__conta td { padding: 18px 20px; border-bottom: 1px solid var(--linha-clara); vertical-align: top; }
+.vale__conta th { text-align: left; font-weight: 400; }
+.vale__conta b { display: block; font-size: 1.08rem; line-height: 1.3; }
+.vale__conta th span { display: block; color: var(--tinta-suave); font-size: 0.92rem; margin-top: 3px; }
+.vale__conta td { text-align: right; white-space: nowrap; font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.vale__conta td.vale__sem { font-weight: 500; font-size: 0.92rem; color: var(--tinta-suave); }
+.vale__conta tfoot th { font-weight: 700; font-size: 1.05rem; vertical-align: middle; }
+.vale__conta tfoot td { font-size: clamp(1.6rem, 7vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.1; }
+.vale__conta tfoot th, .vale__conta tfoot td { border-bottom: 0; }
+.vale__virada { margin: 0; padding: 22px 20px; background: var(--vinho); color: #fff; font-weight: 700; font-size: clamp(1.35rem, 6vw, 2.2rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.vale__virada em { font-style: normal; color: #ffc9d8; }
+.vale__fonte { margin: 18px 0 0; font-size: 0.88rem; line-height: 1.6; max-width: 62em; }
+.secao--clara .vale__fonte { color: var(--tinta-suave); }
+.secao--alt .vale__fonte { color: var(--texto-suave); }
+.secao--clara .vale__fonte a { color: var(--vinho); }
+.ano { display: grid; gap: 26px; margin: 28px 0; }
+.ano__linha { display: grid; gap: 8px; }
+.ano__linha p { margin: 0; }
+.ano__linha b { font-size: 1.15rem; }
+.ano__linha span { display: block; color: var(--texto-suave); font-size: 0.92rem; }
+.ano__barra { display: block; height: 30px; width: var(--w); border-radius: 8px; background: #5a5055; }
+.ano__linha--sim .ano__barra { background: var(--vinho-claro); }
+.ano__linha strong { font-size: clamp(1.35rem, 6vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ano__fecho { font-size: 1.2rem; line-height: 1.45; max-width: 32em; }
+.passe__prazo { margin: 0 0 14px; font-weight: 600; font-size: 0.98rem; line-height: 1.45; }
+@media (min-width: 760px) {
+  .vale__conta th, .vale__conta td { padding: 20px 32px; }
+  .vale__virada { padding: 28px 32px; }
+  .ano__linha { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 32px; align-items: center; }
+  .ano__linha strong { grid-column: 2; }
+}
+@media (max-width: 380px) {
+  .vale__conta th, .vale__conta td { padding: 16px 12px; }
+  .vale__conta b { font-size: 1rem; overflow-wrap: anywhere; }
+  .vale__conta td.vale__sem { white-space: normal; }
+  .vale__conta tfoot td { font-size: 1.45rem; }
+}
+.ano__limite { max-width: 38em; }
+
+/* v3: um ano e planos opcionais */
+.p-lista--escura li, .p-lista--escura li:last-child { border-color: var(--linha); }
+.p-lista--escura span { color: var(--texto-suave); }
+.planos { display: grid; gap: 18px; margin: 28px 0; }
+.plano { border: 1px solid var(--linha); border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; }
+.plano h3 { font-size: 1.5rem; margin: 0; }
+.plano p { margin: 0 0 14px; }
+.plano__quem { color: var(--texto-suave); }
+.plano__preco { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+.plano__preco span { font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+.plano ul { list-style: none; margin: 0 0 16px; padding: 0; flex: 1; }
+.plano li { padding: 10px 0; border-top: 1px solid var(--linha); }
+.plano__conta { font-size: 0.95rem; color: var(--texto-suave); }
+.plano a { color: var(--texto); font-weight: 600; }
+#planos .vale__fonte { color: var(--texto-suave); }
+@media (min-width: 760px) { .planos { grid-template-columns: 1fr 1fr; } }

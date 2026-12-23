@@ -1,0 +1,10 @@
+/* Especial 2027 */
+.esp-faixa { background: #ffdce6; color: #121012; text-align: center; font-size: 0.95rem; line-height: 1.4; padding: 10px 16px; }
+.esp-faixa p { margin: 0; }
+.passe .esp-selo { display: inline-block; background: #fff; color: var(--vinho); font-weight: 700; font-size: 0.95rem; border-radius: 8px; padding: 4px 12px; margin: 0 0 16px; }
+.esp-subida { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 12px; border-radius: 14px; overflow: hidden; background: rgba(18, 16, 18, 0.32); }
+.esp-subida div { padding: 12px 14px; }
+.esp-subida div:first-child { background: #ffdce6; color: #121012; }
+.esp-subida dt { font-size: 0.88rem; line-height: 1.35; }
+.esp-subida dd { margin: 2px 0 0; font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
+.passe .esp-conta { font-weight: 600; font-variant-numeric: tabular-nums; margin: 0 0 16px; }
