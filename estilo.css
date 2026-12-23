@@ -423,3 +423,28 @@ html.modal-aberto { overflow: hidden; }
 
 /* <picture> (WebP) não muda o layout das fotos */
 picture { display: contents; }
+
+/* ===================== site-v5: primeira tela do celular (23/12/2026) ===================== */
+.so-celular { display: none; }
+.cookies__mais { margin: 0 0 10px; }
+.cookies__mais summary { cursor: pointer; color: var(--vinho); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+.cookies__mais p { margin: 6px 0 0; max-height: 34vh; overflow-y: auto; }
+.cookies > p { margin-bottom: 4px; }
+@media (max-width: 899px) {
+  .so-grande { display: none; }
+  .so-celular { display: inline; }
+  .topo__faixa { min-height: 44px; }
+  .abertura { padding-top: 12px; }
+  .abertura__grade { row-gap: 8px; grid-template-areas: "eyebrow" "h1" "cond" "video" "chips" "sub" "cta"; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.08em; }
+  .abertura h1 { font-size: clamp(1.3rem, 5.8vw, 1.9rem); line-height: 1.2; }
+  .condicao { font-size: 0.8rem; margin: 0; }
+  .abertura__video { gap: 8px; margin: 4px 0 6px; }
+  .rotulo-ia { font-size: 0.68rem; padding: 4px 12px; }
+  /* o botão de som fica no alto do vídeo, à vista sem rolar e abaixo do aviso de IA gravado no vídeo */
+  .player > .player__som { bottom: auto; top: 32px; background: var(--vinho); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+  .cookies { left: 8px; right: 8px; bottom: 8px; padding: 10px 14px; font-size: 0.8rem; line-height: 1.4; }
+  .cookies__mais { margin-bottom: 6px; }
+  .cookies__botoes { flex-wrap: nowrap; }
+  .cookies .botao { flex: 1; padding: 8px 12px; }
+}
